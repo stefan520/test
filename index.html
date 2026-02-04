@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!--
+  This is an HTML file - the structure of a webpage.
+  Think of it like the skeleton of a body.
+  
+  WHAT YOU'LL LEARN:
+  - How HTML tags work
+  - How to link CSS (for styling) and JavaScript (for interactivity)
+  - How to make a simple webpage
+-->
+<html lang="en">
+<head>
+    <!-- 
+      The <head> contains information ABOUT the page,
+      not the content people see.
+    -->
+    <meta charset="UTF-8">
+    <!-- Makes sure the page looks good on phones and computers -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- This is the title that shows in the browser tab -->
+    <title>My First Website - GitHub Training</title>
+    
+    <!-- Link to our CSS file (this makes the page look pretty) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 
+      The <body> contains everything people see on the page.
+      This is where you put your content!
+    -->
+
+    <!-- Header section at the top -->
+    <header>
+        <h1>🚀 Welcome to My First Website!</h1>
+        <p class="subtitle">Learning GitHub one commit at a time</p>
+    </header>
+
+    <!-- Main content area -->
+    <main>
+        <!-- About section -->
+        <section id="about">
+            <h2>About This Project</h2>
+            <p>
+                This is a simple website I created to practice using Git and GitHub.
+                Every change I make is tracked, and I can see my progress over time!
+            </p>
+        </section>
+
+        <!-- What I learned section -->
+        <section id="learned">
+            <h2>What I've Learned So Far</h2>
+            <ul id="skills-list">
+                <li>✅ How to create a Git repository</li>
+                <li>✅ How to make commits</li>
+                <li>✅ How to push to GitHub</li>
+                <!-- Add more items here as you learn! -->
+            </ul>
+            
+            <!-- Button to add new skills dynamically -->
+            <button id="add-skill-btn" onclick="addNewSkill()">
+                + Add New Skill
+            </button>
+        </section>
+
+        <!-- Interactive section -->
+        <section id="interactive">
+            <h2>Try It Out!</h2>
+            
+            <!-- Color changer -->
+            <div class="card">
+                <h3>Change Background Color</h3>
+                <p>Click a button to change the page background:</p>
+                <div class="button-group">
+                    <button class="color-btn blue" onclick="changeColor('lightblue')">Blue</button>
+                    <button class="color-btn green" onclick="changeColor('lightgreen')">Green</button>
+                    <button class="color-btn pink" onclick="changeColor('lightpink')">Pink</button>
+                    <button class="color-btn white" onclick="changeColor('white')">White</button>
+                </div>
+            </div>
+
+            <!-- Name greeting -->
+            <div class="card">
+                <h3>Say Hello</h3>
+                <p>Enter your name:</p>
+                <input type="text" id="name-input" placeholder="Your name here...">
+                <button onclick="sayHello()">Say Hello!</button>
+                <p id="greeting"></p>
+            </div>
+
+            <!-- Counter -->
+            <div class="card">
+                <h3>Click Counter</h3>
+                <p>This button has been clicked <span id="count">0</span> times.</p>
+                <button id="counter-btn" onclick="incrementCounter()">Click Me!</button>
+            </div>
+        </section>
+
+        <!-- GitHub info section -->
+        <section id="github-info">
+            <h2>My GitHub Journey</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-number" id="commit-count">3</span>
+                    <span class="stat-label">Commits Made</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">1</span>
+                    <span class="stat-label">Repository</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" id="days-coding">1</span>
+                    <span class="stat-label">Days Coding</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer at the bottom -->
+    <footer>
+        <p>Made with ❤️ while learning GitHub</p>
+        <p>
+            <a href="https://github.com/YOUR_USERNAME" target="_blank">
+                Visit My GitHub Profile
+            </a>
+        </p>
+    </footer>
+
+    <!-- Link to our JavaScript file (this makes the page interactive) -->
+    <script src="js/main.js"></script>
+</body>
+</html>

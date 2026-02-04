@@ -1,0 +1,70 @@
+# 🌐 GitHub Pages Deployment Workflow
+#
+# WHAT IS THIS?
+# This file tells GitHub to automatically publish your website
+# to the internet whenever you push changes!
+#
+# WHAT IS GITHUB PAGES?
+# GitHub Pages is a FREE hosting service from GitHub.
+# It takes your HTML/CSS/JS files and puts them online
+# at: https://yourusername.github.io/repository-name
+#
+# HOW TO ENABLE:
+# 1. Push this file to your GitHub repository
+# 2. Go to Settings → Pages on GitHub
+# 3. Set Source to "GitHub Actions"
+# 4. Your site will be live in a few minutes!
+
+name: Deploy to GitHub Pages
+
+# WHEN SHOULD THIS RUN?
+on:
+  # Run when pushing to main branch
+  push:
+    branches: ["main"]
+  
+  # Allow running manually from the Actions tab
+  workflow_dispatch:
+
+# PERMISSIONS (needed to publish the site)
+permissions:
+  contents: read    # Read your code
+  pages: write      # Write to GitHub Pages
+  id-token: write   # Security token
+
+# WHAT SHOULD HAPPEN?
+jobs:
+  # Job 1: Build the site
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      # Step 1: Download your code
+      - name: Checkout
+        uses: actions/checkout@v4
+      
+      # Step 2: Setup GitHub Pages
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      
+      # Step 3: Upload the website files
+      # This takes your HTML/CSS/JS and packages them for deployment
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload the entire repository
+          path: '.'
+
+  # Job 2: Deploy the site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build  # Wait for the build job to finish
+    
+    steps:
+      # Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

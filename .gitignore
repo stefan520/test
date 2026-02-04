@@ -1,0 +1,37 @@
+# Files and folders to ignore in Git
+# These won't be uploaded to GitHub
+
+# Operating System Files
+.DS_Store          # macOS system file
+Thumbs.db          # Windows system file
+desktop.ini        # Windows desktop settings
+
+# Editor Files
+.vscode/           # VS Code settings (personal to each person)
+.idea/             # JetBrains editor settings
+*.swp              # Vim swap files
+*.swo              # Vim swap files
+*~                 # Backup files
+
+# Logs
+*.log              # Log files
+npm-debug.log*     # npm error logs
+yarn-debug.log*    # Yarn error logs
+yarn-error.log*    # Yarn error logs
+
+# Temporary Files
+.tmp/              # Temporary folder
+temp/              # Temporary folder
+*.tmp              # Temporary files
+
+# Node Modules (if you add JavaScript packages later)
+node_modules/      # JavaScript packages (can be reinstalled)
+
+# Build Files (if you use a build tool later)
+dist/              # Distribution/build folder
+build/             # Build folder
+
+# Local Environment Files
+.env               # Environment variables (secrets)
+.env.local         # Local environment
+.env.*.local       # Other local environments
